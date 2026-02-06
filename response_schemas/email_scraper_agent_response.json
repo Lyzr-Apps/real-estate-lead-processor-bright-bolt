@@ -1,0 +1,61 @@
+{
+  "agent_name": "Email Scraper Agent",
+  "agent_id": "6985c6e385ec6e96582ac326",
+  "agent_purpose": "email_extraction",
+  "description": "Extracts lead information from property inquiry emails",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "name": "string",
+      "email": "string",
+      "phone": "string",
+      "property_interest": "string",
+      "budget": "string",
+      "timeline": "string",
+      "raw_email_subject": "string",
+      "extraction_confidence": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "name": "John Smith",
+      "email": "john.smith@email.com",
+      "phone": "+1-555-1234",
+      "property_interest": "3-bedroom house in downtown area",
+      "budget": "$500,000",
+      "timeline": "within the next 2 months",
+      "raw_email_subject": "not_mentioned",
+      "extraction_confidence": "high"
+    },
+    "metadata": {
+      "agent_name": "Email Scraper Agent",
+      "timestamp": "2024-06-14T00:00:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T10:51:36.714247",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "name": "John Smith",
+      "email": "john.smith@email.com",
+      "phone": "+1-555-1234",
+      "property_interest": "3-bedroom house in downtown area",
+      "budget": "$500,000",
+      "timeline": "within the next 2 months",
+      "raw_email_subject": "not_mentioned",
+      "extraction_confidence": "high"
+    },
+    "metadata": {
+      "agent_name": "Email Scraper Agent",
+      "timestamp": "2024-06-14T00:00:00Z"
+    }
+  },
+  "test_passed": true
+}

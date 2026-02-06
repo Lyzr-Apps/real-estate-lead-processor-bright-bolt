@@ -1,0 +1,61 @@
+{
+  "agent_name": "Lead Scoring Agent",
+  "agent_id": "6985c6f8b3e1827904163ed0",
+  "agent_purpose": "lead_scoring",
+  "description": "Evaluates and scores leads based on configurable criteria",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "total_score": "number",
+      "budget_score": "number",
+      "timeline_score": "number",
+      "property_interest_score": "number",
+      "lead_quality": "string",
+      "priority_level": "string",
+      "recommended_action": "string",
+      "scoring_notes": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "total_score": 100,
+      "budget_score": 40,
+      "timeline_score": 30,
+      "property_interest_score": 30,
+      "lead_quality": "Hot Lead",
+      "priority_level": "High",
+      "recommended_action": "Immediate follow-up. Schedule a call or showing as soon as possible and verify the pre-approval letter. Prepare suitable 4-bedroom suburban home listings.",
+      "scoring_notes": "Lead provided a specific budget amount, an urgent timeline (within 1 month), and detailed property interest (4-bedroom family home with backyard in suburban area). Pre-approval further supports intent and readiness."
+    },
+    "metadata": {
+      "agent_name": "Lead Scoring Agent",
+      "timestamp": "2024-06-12T13:12:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T10:51:45.149378",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "total_score": 100,
+      "budget_score": 40,
+      "timeline_score": 30,
+      "property_interest_score": 30,
+      "lead_quality": "Hot Lead",
+      "priority_level": "High",
+      "recommended_action": "Immediate follow-up. Schedule a call or showing as soon as possible and verify the pre-approval letter. Prepare suitable 4-bedroom suburban home listings.",
+      "scoring_notes": "Lead provided a specific budget amount, an urgent timeline (within 1 month), and detailed property interest (4-bedroom family home with backyard in suburban area). Pre-approval further supports intent and readiness."
+    },
+    "metadata": {
+      "agent_name": "Lead Scoring Agent",
+      "timestamp": "2024-06-12T13:12:00Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,71 @@
+{
+  "workflow_name": "Real Estate Lead Qualification System",
+  "workflow_pattern": "Manager-Subagent + Independent Agent (Hybrid)",
+  "created_at": "2026-02-06",
+  "agents": [
+    {
+      "agent_name": "Email Scraper Agent",
+      "agent_id": "6985c6e385ec6e96582ac326",
+      "agent_type": "Sub-Agent",
+      "role": "Email Data Extraction Specialist",
+      "tools": ["gmail"],
+      "trigger": "Auto (via Manager)",
+      "managed_by": "6985c7308d83c3fa0d7acd11"
+    },
+    {
+      "agent_name": "Lead Scoring Agent",
+      "agent_id": "6985c6f8b3e1827904163ed0",
+      "agent_type": "Sub-Agent",
+      "role": "Lead Qualification Analyst",
+      "tools": [],
+      "trigger": "Auto (via Manager)",
+      "managed_by": "6985c7308d83c3fa0d7acd11"
+    },
+    {
+      "agent_name": "Follow-up Drafter Agent",
+      "agent_id": "6985c7104cec209cc47ec825",
+      "agent_type": "Sub-Agent",
+      "role": "Personalized Email Content Creator",
+      "tools": [],
+      "trigger": "Auto (via Manager)",
+      "managed_by": "6985c7308d83c3fa0d7acd11"
+    },
+    {
+      "agent_name": "Lead Processing Manager",
+      "agent_id": "6985c7308d83c3fa0d7acd11",
+      "agent_type": "Manager",
+      "role": "Lead Processing Workflow Coordinator",
+      "tools": [],
+      "trigger": "Process Lead on Dashboard / Auto on new email",
+      "manages": [
+        "6985c6e385ec6e96582ac326",
+        "6985c6f8b3e1827904163ed0",
+        "6985c7104cec209cc47ec825"
+      ]
+    },
+    {
+      "agent_name": "Email Sender Agent",
+      "agent_id": "6985c74cc7c010e8536dede0",
+      "agent_type": "Independent",
+      "role": "Email Delivery Specialist",
+      "tools": ["gmail"],
+      "trigger": "Approve & Send on Lead Detail Screen",
+      "managed_by": null
+    }
+  ],
+  "integrations": [
+    {
+      "name": "Gmail",
+      "tool_source": "composio",
+      "actions": ["GMAIL_FETCH_EMAILS", "GMAIL_GET_MAIL", "GMAIL_SEND_EMAIL"],
+      "used_by": ["Email Scraper Agent", "Email Sender Agent"]
+    }
+  ],
+  "workflow_summary": {
+    "total_agents": 5,
+    "manager_agents": 1,
+    "sub_agents": 3,
+    "independent_agents": 1,
+    "response_schemas_created": 5
+  }
+}

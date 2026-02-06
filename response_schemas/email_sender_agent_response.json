@@ -1,0 +1,58 @@
+{
+  "agent_name": "Email Sender Agent",
+  "agent_id": "6985c74cc7c010e8536dede0",
+  "agent_purpose": "email_sending",
+  "description": "Sends approved follow-up emails via Gmail",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "delivery_status": "string",
+      "recipient_email": "string",
+      "sent_timestamp": "null",
+      "gmail_message_id": "null",
+      "subject_sent": "string",
+      "delivery_confirmation": "string",
+      "error_details": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "error",
+    "result": {
+      "delivery_status": "failed",
+      "recipient_email": "robert.wilson@email.com",
+      "sent_timestamp": null,
+      "gmail_message_id": null,
+      "subject_sent": "Your Downtown Condo Inquiry - Prime Realty",
+      "delivery_confirmation": "Email failed to send.",
+      "error_details": "No connected Gmail account found. Please connect the sender's Gmail account to enable email delivery."
+    },
+    "metadata": {
+      "agent_name": "Email Sender Agent",
+      "timestamp": "2024-06-10T19:52:23Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T10:53:00.199007",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "error",
+    "result": {
+      "delivery_status": "failed",
+      "recipient_email": "robert.wilson@email.com",
+      "sent_timestamp": null,
+      "gmail_message_id": null,
+      "subject_sent": "Your Downtown Condo Inquiry - Prime Realty",
+      "delivery_confirmation": "Email failed to send.",
+      "error_details": "No connected Gmail account found. Please connect the sender's Gmail account to enable email delivery."
+    },
+    "metadata": {
+      "agent_name": "Email Sender Agent",
+      "timestamp": "2024-06-10T19:52:23Z"
+    }
+  },
+  "test_passed": true
+}

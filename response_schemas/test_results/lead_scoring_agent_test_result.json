@@ -1,0 +1,27 @@
+{
+  "agent_name": "Lead Scoring Agent",
+  "agent_id": "6985c6f8b3e1827904163ed0",
+  "test_message": "Score this lead: Name: Sarah Johnson, Budget: $750,000, Timeline: Looking to buy within 1 month, Property Interest: 4-bedroom family home with backyard in suburban area. She has pre-approval letter ready.",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-02-06T10:51:45.148935",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "total_score": 100,
+      "budget_score": 40,
+      "timeline_score": 30,
+      "property_interest_score": 30,
+      "lead_quality": "Hot Lead",
+      "priority_level": "High",
+      "recommended_action": "Immediate follow-up. Schedule a call or showing as soon as possible and verify the pre-approval letter. Prepare suitable 4-bedroom suburban home listings.",
+      "scoring_notes": "Lead provided a specific budget amount, an urgent timeline (within 1 month), and detailed property interest (4-bedroom family home with backyard in suburban area). Pre-approval further supports intent and readiness."
+    },
+    "metadata": {
+      "agent_name": "Lead Scoring Agent",
+      "timestamp": "2024-06-12T13:12:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"total_score\": 100,\n    \"budget_score\": 40,\n    \"timeline_score\": 30,\n    \"property_interest_score\": 30,\n    \"lead_quality\": \"Hot Lead\",\n    \"priority_level\": \"High\",\n    \"recommended_action\": \"Immediate follow-up. Schedule a call or showing as soon as possible and verify the pre-approval letter. Prepare suitable 4-bedroom suburban home listings.\",\n    \"scoring_notes\": \"Lead provided a specific budget amount, an urgent timeline (within 1 month), and detailed property interest (4-bedroom family home with backyard in suburban area). Pre-approval further supports intent and readiness.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Lead Scoring Agent\",\n    \"timestamp\": \"2024-06-12T13:12:00Z\"\n  }\n}"
+}

@@ -1,0 +1,27 @@
+{
+  "agent_name": "Email Scraper Agent",
+  "agent_id": "6985c6e385ec6e96582ac326",
+  "test_message": "I received an email from John Smith (john.smith@email.com, 555-1234) interested in a 3-bedroom house in downtown area. He mentioned his budget is around $500,000 and wants to move within the next 2 months. Can you extract the lead details?",
+  "expected_purpose": "assistant",
+  "timestamp": "2026-02-06T10:51:36.713639",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "name": "John Smith",
+      "email": "john.smith@email.com",
+      "phone": "+1-555-1234",
+      "property_interest": "3-bedroom house in downtown area",
+      "budget": "$500,000",
+      "timeline": "within the next 2 months",
+      "raw_email_subject": "not_mentioned",
+      "extraction_confidence": "high"
+    },
+    "metadata": {
+      "agent_name": "Email Scraper Agent",
+      "timestamp": "2024-06-14T00:00:00Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"name\": \"John Smith\",\n    \"email\": \"john.smith@email.com\",\n    \"phone\": \"+1-555-1234\",\n    \"property_interest\": \"3-bedroom house in downtown area\",\n    \"budget\": \"$500,000\",\n    \"timeline\": \"within the next 2 months\",\n    \"raw_email_subject\": \"not_mentioned\",\n    \"extraction_confidence\": \"high\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Email Scraper Agent\",\n    \"timestamp\": \"2024-06-14T00:00:00Z\"\n  }\n}"
+}

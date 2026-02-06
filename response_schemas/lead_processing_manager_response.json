@@ -1,0 +1,176 @@
+{
+  "agent_name": "Lead Processing Manager",
+  "agent_id": "6985c7308d83c3fa0d7acd11",
+  "agent_purpose": "workflow_coordination",
+  "description": "Coordinates the complete lead qualification workflow",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "lead_profile": {
+        "extracted_data": {
+          "name": "string",
+          "email": "string",
+          "phone": "string",
+          "property_interest": "string",
+          "budget": "string",
+          "timeline": "string",
+          "raw_email_subject": "string",
+          "extraction_confidence": "string"
+        },
+        "scoring_results": {
+          "total_score": "number",
+          "budget_score": "number",
+          "timeline_score": "number",
+          "property_interest_score": "number",
+          "lead_quality": "string",
+          "priority_level": "string",
+          "recommended_action": "string",
+          "scoring_notes": "string"
+        },
+        "drafted_followup": {
+          "subject_line": "string",
+          "email_body": "string",
+          "tone": "string",
+          "call_to_action": "string",
+          "personalization_elements": [
+            "string"
+          ],
+          "suggested_send_time": "string"
+        }
+      },
+      "workflow_status": "string",
+      "completion_percentage": "number",
+      "data_quality_flags": [
+        "any"
+      ],
+      "recommendation": "string",
+      "next_steps": "string",
+      "processing_summary": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string",
+      "sub_agents_used": [
+        "string"
+      ]
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "lead_profile": {
+        "extracted_data": {
+          "name": "Emma Davis",
+          "email": "emma.davis@email.com",
+          "phone": "+1-555-9876",
+          "property_interest": "waterfront property",
+          "budget": "flexible up to $1.2M",
+          "timeline": "ready to close within 3 weeks; very motivated; cash offer",
+          "raw_email_subject": "not_mentioned",
+          "extraction_confidence": "high"
+        },
+        "scoring_results": {
+          "total_score": 100,
+          "budget_score": 40,
+          "timeline_score": 30,
+          "property_interest_score": 30,
+          "lead_quality": "Hot Lead",
+          "priority_level": "High",
+          "recommended_action": "Immediate follow-up with personalized contact; prioritize property suggestions and schedule showings as soon as possible.",
+          "scoring_notes": "Lead specified a clear budget up to $1.2M (40/40), urgent closing timeline within 3 weeks (30/30), and is interested in a specific property type ('waterfront property') with a strong motivation to buy, including a cash offer (30/30). This lead is highly qualified."
+        },
+        "drafted_followup": {
+          "subject_line": "Emma, Ready to Tour Your Perfect Waterfront Home?",
+          "email_body": "Hello Emma,\n\nThank you for reaching out and sharing your interest in waterfront properties! I\u2019m thrilled to hear you\u2019re ready to make a move, especially with your flexible budget up to $1.2M and a quick three-week closing timeline. Your motivation as a cash buyer puts you in a wonderful position to secure an exceptional property.\n\nBased on your criteria, I\u2019ve selected a few waterfront homes that may be an excellent fit, including a stunning 4-bedroom with panoramic views and a private dock, as well as a modern residence with direct lake access and expansive outdoor space. Let\u2019s arrange immediate showings so you don\u2019t miss out on these prime opportunities!\n\nPlease let me know your availability, and I\u2019m happy to coordinate private tours this week or discuss your top preferences by phone (555-9876) or email. I\u2019m here to ensure your home search is seamless and rewarding.\n\nLooking forward to helping you find your dream waterfront home!\n\nBest regards,\n\nFollow-up Drafter Agent\nLicensed Real Estate Agent\nPhone: 555-9876\nEmail: emma.davis@email.com",
+          "tone": "enthusiastic",
+          "call_to_action": "Let me know your availability for immediate showings or a call to discuss top options.",
+          "personalization_elements": [
+            "Lead's name (Emma)",
+            "Waterfront property interest",
+            "Flexible budget up to $1.2M",
+            "Cash buyer readiness",
+            "Timeline to close within 3 weeks",
+            "Immediate showing offer"
+          ],
+          "suggested_send_time": "immediate"
+        }
+      },
+      "workflow_status": "completed",
+      "completion_percentage": 100,
+      "data_quality_flags": [],
+      "recommendation": "approve_and_send",
+      "next_steps": "Send the personalized follow-up email to Emma Davis immediately, prioritize showing top waterfront property matches, and maintain high engagement with this hot lead.",
+      "processing_summary": "All data extracted and verified across sub-agents. Emma Davis is a highly qualified, motivated buyer with cash, a clear property requirement, and an urgent closing timeline. Lead is fully processed and ready for agent outreach."
+    },
+    "metadata": {
+      "agent_name": "Lead Processing Manager",
+      "timestamp": "2024-06-14T15:22:30Z",
+      "sub_agents_used": [
+        "Email Scraper Agent",
+        "Lead Scoring Agent",
+        "Follow-up Drafter Agent"
+      ]
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-02-06T10:52:43.188397",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "lead_profile": {
+        "extracted_data": {
+          "name": "Emma Davis",
+          "email": "emma.davis@email.com",
+          "phone": "+1-555-9876",
+          "property_interest": "waterfront property",
+          "budget": "flexible up to $1.2M",
+          "timeline": "ready to close within 3 weeks; very motivated; cash offer",
+          "raw_email_subject": "not_mentioned",
+          "extraction_confidence": "high"
+        },
+        "scoring_results": {
+          "total_score": 100,
+          "budget_score": 40,
+          "timeline_score": 30,
+          "property_interest_score": 30,
+          "lead_quality": "Hot Lead",
+          "priority_level": "High",
+          "recommended_action": "Immediate follow-up with personalized contact; prioritize property suggestions and schedule showings as soon as possible.",
+          "scoring_notes": "Lead specified a clear budget up to $1.2M (40/40), urgent closing timeline within 3 weeks (30/30), and is interested in a specific property type ('waterfront property') with a strong motivation to buy, including a cash offer (30/30). This lead is highly qualified."
+        },
+        "drafted_followup": {
+          "subject_line": "Emma, Ready to Tour Your Perfect Waterfront Home?",
+          "email_body": "Hello Emma,\n\nThank you for reaching out and sharing your interest in waterfront properties! I\u2019m thrilled to hear you\u2019re ready to make a move, especially with your flexible budget up to $1.2M and a quick three-week closing timeline. Your motivation as a cash buyer puts you in a wonderful position to secure an exceptional property.\n\nBased on your criteria, I\u2019ve selected a few waterfront homes that may be an excellent fit, including a stunning 4-bedroom with panoramic views and a private dock, as well as a modern residence with direct lake access and expansive outdoor space. Let\u2019s arrange immediate showings so you don\u2019t miss out on these prime opportunities!\n\nPlease let me know your availability, and I\u2019m happy to coordinate private tours this week or discuss your top preferences by phone (555-9876) or email. I\u2019m here to ensure your home search is seamless and rewarding.\n\nLooking forward to helping you find your dream waterfront home!\n\nBest regards,\n\nFollow-up Drafter Agent\nLicensed Real Estate Agent\nPhone: 555-9876\nEmail: emma.davis@email.com",
+          "tone": "enthusiastic",
+          "call_to_action": "Let me know your availability for immediate showings or a call to discuss top options.",
+          "personalization_elements": [
+            "Lead's name (Emma)",
+            "Waterfront property interest",
+            "Flexible budget up to $1.2M",
+            "Cash buyer readiness",
+            "Timeline to close within 3 weeks",
+            "Immediate showing offer"
+          ],
+          "suggested_send_time": "immediate"
+        }
+      },
+      "workflow_status": "completed",
+      "completion_percentage": 100,
+      "data_quality_flags": [],
+      "recommendation": "approve_and_send",
+      "next_steps": "Send the personalized follow-up email to Emma Davis immediately, prioritize showing top waterfront property matches, and maintain high engagement with this hot lead.",
+      "processing_summary": "All data extracted and verified across sub-agents. Emma Davis is a highly qualified, motivated buyer with cash, a clear property requirement, and an urgent closing timeline. Lead is fully processed and ready for agent outreach."
+    },
+    "metadata": {
+      "agent_name": "Lead Processing Manager",
+      "timestamp": "2024-06-14T15:22:30Z",
+      "sub_agents_used": [
+        "Email Scraper Agent",
+        "Lead Scoring Agent",
+        "Follow-up Drafter Agent"
+      ]
+    }
+  },
+  "test_passed": true
+}

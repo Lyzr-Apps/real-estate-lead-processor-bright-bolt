@@ -1,0 +1,142 @@
+{
+  "workflow_name": "Real Estate Lead Qualification System",
+  "workflow_pattern": "Manager-Subagent + Independent Agent (Hybrid)",
+  "description": "Automated lead qualification system that extracts lead information from emails, scores leads based on criteria, drafts personalized follow-ups, and sends approved emails",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Lead Input",
+      "nodeCategory": "input"
+    },
+    {
+      "id": "lead_processing_manager",
+      "type": "Agent",
+      "label": "Lead Processing Manager",
+      "nodeCategory": "agent",
+      "agent_id": "6985c7308d83c3fa0d7acd11",
+      "agent_type": "Manager"
+    },
+    {
+      "id": "email_scraper_agent",
+      "type": "Agent",
+      "label": "Email Scraper Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985c6e385ec6e96582ac326",
+      "agent_type": "Sub-Agent"
+    },
+    {
+      "id": "lead_scoring_agent",
+      "type": "Agent",
+      "label": "Lead Scoring Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985c6f8b3e1827904163ed0",
+      "agent_type": "Sub-Agent"
+    },
+    {
+      "id": "followup_drafter_agent",
+      "type": "Agent",
+      "label": "Follow-up Drafter Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985c7104cec209cc47ec825",
+      "agent_type": "Sub-Agent"
+    },
+    {
+      "id": "email_sender_agent",
+      "type": "Agent",
+      "label": "Email Sender Agent",
+      "nodeCategory": "agent",
+      "agent_id": "6985c74cc7c010e8536dede0",
+      "agent_type": "Independent"
+    },
+    {
+      "id": "output_node",
+      "type": "Output",
+      "label": "Qualified Lead Output",
+      "nodeCategory": "end"
+    }
+  ],
+  "edges": [
+    {
+      "source": "input_node",
+      "target": "lead_processing_manager",
+      "description": "Lead inquiry submitted"
+    },
+    {
+      "source": "lead_processing_manager",
+      "target": "email_scraper_agent",
+      "description": "Extract lead data from email"
+    },
+    {
+      "source": "lead_processing_manager",
+      "target": "lead_scoring_agent",
+      "description": "Score extracted lead data"
+    },
+    {
+      "source": "lead_processing_manager",
+      "target": "followup_drafter_agent",
+      "description": "Draft personalized follow-up"
+    },
+    {
+      "source": "lead_processing_manager",
+      "target": "email_sender_agent",
+      "description": "Approved lead ready for email sending"
+    },
+    {
+      "source": "email_sender_agent",
+      "target": "output_node",
+      "description": "Email sent successfully"
+    }
+  ],
+  "agent_details": {
+    "6985c6e385ec6e96582ac326": {
+      "name": "Email Scraper Agent",
+      "type": "Sub-Agent",
+      "description": "Extracts lead information from emails",
+      "tools": ["gmail"],
+      "response_schema": "response_schemas/email_scraper_agent_response.json"
+    },
+    "6985c6f8b3e1827904163ed0": {
+      "name": "Lead Scoring Agent",
+      "type": "Sub-Agent",
+      "description": "Scores leads based on qualification criteria",
+      "tools": [],
+      "response_schema": "response_schemas/lead_scoring_agent_response.json"
+    },
+    "6985c7104cec209cc47ec825": {
+      "name": "Follow-up Drafter Agent",
+      "type": "Sub-Agent",
+      "description": "Generates personalized follow-up emails",
+      "tools": [],
+      "response_schema": "response_schemas/follow_up_drafter_agent_response.json"
+    },
+    "6985c7308d83c3fa0d7acd11": {
+      "name": "Lead Processing Manager",
+      "type": "Manager",
+      "description": "Coordinates the lead qualification workflow",
+      "tools": [],
+      "manages": [
+        "6985c6e385ec6e96582ac326",
+        "6985c6f8b3e1827904163ed0",
+        "6985c7104cec209cc47ec825"
+      ],
+      "response_schema": "response_schemas/lead_processing_manager_response.json"
+    },
+    "6985c74cc7c010e8536dede0": {
+      "name": "Email Sender Agent",
+      "type": "Independent",
+      "description": "Sends approved emails to leads",
+      "tools": ["gmail"],
+      "response_schema": "response_schemas/email_sender_agent_response.json"
+    }
+  },
+  "integrations": {
+    "gmail": {
+      "tool_source": "composio",
+      "actions": {
+        "email_scraper": ["GMAIL_FETCH_EMAILS", "GMAIL_GET_MAIL"],
+        "email_sender": ["GMAIL_SEND_EMAIL"]
+      }
+    }
+  }
+}
